@@ -1,0 +1,59 @@
+<div class="flex flex-col items-center justify-center" >
+  <div class="flex flex-col items-center justify-center m-10 p-5 gap-5 w-fit h-fit
+              border-solid border-[#97CE4C] border-4 rounded-3xl
+              bg-[#1A2332]
+              duration-300 transition-transform ease-out hover:scale-105 hover:shadow-[0_5px_10px_rgba(0,0,0,0.7)]" >
+    <h1 class="flex items-center justify-center
+              text-[#FFFFFF] text-[25px] font-bold" > LogIn-PAGE </h1>
+
+    <form class="flex flex-col gap-5" (submit)="onSubmit()" >
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >UserName</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="mario.rossi"
+               type="text"
+               [formField]="enterForm.username" >
+        @if(enterForm.username().touched() && enterForm.username().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(enterForm.username().touched() && enterForm.username().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{enterForm.username().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >PassWord</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="*****"
+               type="text"
+               [formField]="enterForm.password" >
+        @if(enterForm.password().touched() && enterForm.password().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(enterForm.password().touched() && enterForm.password().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{enterForm.password().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-end justify-end" >
+        <button class="border-b text-sm font-light text-[#FFFFFF] hover:cursor-pointer"
+                (click)="clearFields()" >Ripulisci Campi</button>
+      </div>
+
+      <div class="flex items-center justify-center" >
+        <app-button [disabled]="enterForm().valid() ? false : true"
+                    label="LOG IN"
+                    size="large"
+                    type="submit"
+                    variant="operations"
+                    routerLink="enter"
+                    (clicked)="onSubmit()" ></app-button>
+      </div>
+    </form>
+  </div>
+
+  <label class="flex flex-row items-center justify-center m-5 p-5 gap-1.5" >
+    <p> NON HAI UN ACCOUNT ? </p>
+    <button class="border-b text-lg font-light text-[#6DC1E8] hover:cursor-pointer" (click)="onClickRedirect()" > SIGN-IN </button>
+  </label>
+</div>
