@@ -1,0 +1,139 @@
+<div class="flex flex-col items-center justify-center" >
+  <div class="flex flex-col items-center justify-center m-10 p-5 gap-5 w-fit h-fit
+              border-solid border-[#97CE4C] border-4 rounded-3xl
+              bg-[#1A2332]
+              duration-300 transition-transform ease-out hover:scale-105 hover:shadow-[0_5px_10px_rgba(0,0,0,0.7)]" >
+    <h1 class="flex items-center justify-center
+              text-[#FFFFFF] text-[25px] font-bold" > SignIn-PAGE </h1>
+
+    <form class="flex flex-col gap-5" (submit)="onSubmit()" >
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >Nome</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="Mario"
+               type="text"
+               [formField]="registerForm.name" >
+        @if(registerForm.name().touched() && registerForm.name().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(registerForm.name().touched() && registerForm.name().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{registerForm.name().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >Cognome</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="Rossi"
+               type="text"
+               [formField]="registerForm.surname" >
+        @if(registerForm.surname().touched() && registerForm.surname().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(registerForm.surname().touched() && registerForm.surname().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{registerForm.surname().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >Età</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="00"
+               type="text"
+               [formField]="registerForm.age" >
+        @if(registerForm.age().touched() && registerForm.age().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(registerForm.age().touched() && registerForm.age().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{registerForm.age().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >E-Mail</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="mario.rossi@gmail.com"
+               type="text"
+               [formField]="registerForm.email" >
+        @if(registerForm.email().touched() && registerForm.email().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(registerForm.email().touched() && registerForm.email().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{registerForm.email().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >UserName</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="mario.rossi"
+               type="text"
+               [formField]="registerForm.username" >
+        @if(registerForm.username().touched() && registerForm.username().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(registerForm.username().touched() && registerForm.username().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{registerForm.username().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >PassWord</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="*****"
+               type="text"
+               [formField]="registerForm.password" >
+        @if(registerForm.password().touched() && registerForm.password().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(registerForm.password().touched() && registerForm.password().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{registerForm.password().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >PassWord Confirm</label>
+        <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               placeholder="*****"
+               type="text"
+               [formField]="registerForm.passwordConfirm" >
+        @if(registerForm.passwordConfirm().touched() && registerForm.passwordConfirm().valid()) {
+          <p class="m-1 text-sm font-light text-[#97CE4C]" > Campo Valido </p>
+        }
+        @else if(registerForm.passwordConfirm().touched() && registerForm.passwordConfirm().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{registerForm.passwordConfirm().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-start justify-start" >
+        <label class="m-1 text-sm font-light text-[#FFFFFF]" >Accept Terms</label>
+        <input class="m-1 p-3 h-5 w-5 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
+               type="checkbox"
+               [formField]="registerForm.acceptTerms" >
+        @if(registerForm.acceptTerms().invalid()) {
+          <p class="m-1 text-sm font-light text-[#EF4444]" > {{registerForm.acceptTerms().errors()[0].message}} </p>
+        }
+      </div>
+
+      <div class="flex flex-col items-end justify-end" >
+        <button class="border-b text-sm font-light text-[#FFFFFF] hover:cursor-pointer"
+                (click)="clearFields()" >Ripulisci Campi</button>
+      </div>
+
+      <div class="flex items-center justify-center" >
+        <app-button [disabled]="registerForm().valid() ? false : true"
+                    label="SIGN IN"
+                    size="large"
+                    type="submit"
+                    variant="operations"
+                    routerLink="enter"
+                    (clicked)="onSubmit()" ></app-button>
+      </div>
+    </form>
+  </div>
+
+  <label class="flex flex-row items-center justify-center m-5 p-5 gap-1.5" >
+    <p> HAI UN ACCOUNT ? </p>
+    <button class="border-b text-lg font-light text-[#6DC1E8] hover:cursor-pointer" (click)="onClickRedirect()" > LOG-IN </button>
+  </label>
+</div>
