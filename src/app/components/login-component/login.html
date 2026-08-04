@@ -6,7 +6,7 @@
     <h1 class="flex items-center justify-center
               text-[#FFFFFF] text-[25px] font-bold" > LogIn-PAGE </h1>
 
-    <form class="flex flex-col gap-5" (submit)="onSubmit()" >
+    <form class="flex flex-col gap-5" (submit)="onSubmit($event)" >
       <div class="flex flex-col items-start justify-start" >
         <label class="m-1 text-sm font-light text-[#FFFFFF]" >UserName</label>
         <input class="m-1 p-3 h-12.5 w-125 border-solid border-[#97CE4C] border-2 rounded-xl text-sm font-light text-[#FFFFFF]"
@@ -47,10 +47,18 @@
                     type="submit"
                     variant="operations"
                     routerLink="enter"
-                    (clicked)="onSubmit()" ></app-button>
+                    (clicked)="onSubmit($event)" ></app-button>
       </div>
     </form>
   </div>
+
+  @if(errorLabel()) {
+    <div class="flex items-center justify-center m-1 p-1
+                border-solid border-red-500 border-4 rounded-xl
+                bg-[#EF4444]" >
+      <label> {{ errorLabel() }} </label>
+    </div>
+  }
 
   <label class="flex flex-row items-center justify-center m-5 p-5 gap-1.5" >
     <p> NON HAI UN ACCOUNT ? </p>

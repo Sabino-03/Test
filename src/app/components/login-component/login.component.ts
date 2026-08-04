@@ -1,8 +1,9 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, WritableSignal } from "@angular/core";
 import { debounce, form, FormField, required } from "@angular/forms/signals";
 import { Router } from "@angular/router";
 import { ButtonComponent } from "../button-component/button.component";
 import { EnterModel } from "../../models/enter";
+import { AuthService } from "../../services/auth.service";
 
 @Component({
     selector: 'app-login',
@@ -14,6 +15,8 @@ import { EnterModel } from "../../models/enter";
 export class LogInComponent {
 
     private router = inject(Router);
+    private authService = inject(AuthService);
+    public errorLabel : WritableSignal<string> = signal<string>("");
     private readonly INITIAL_STATE : EnterModel = {
         username: "",
         password: ""
@@ -38,12 +41,27 @@ export class LogInComponent {
 
     clearFields() : void { this.enterForm().reset(this.INITIAL_STATE); }
 
-    onSubmit() : void {
-        //console.log(`[LoginComponent]: formGroup = ${this.enterForm().value()}`);
-        this.router.navigate(["home"]);
+    onSubmit($event : Event | void) : void {
+        $event?.preventDefault();
+
+        this.authService.logInAuthentication(this.enterForm().value().username, this.enterForm().value().password)
+        .subscribe({
+            next: (userLogged : string | null) => {
+                userLogged
+                ? this.router.navigate(["home"])
+                : null
+            },
+            error: (err) => {
+                console.log('ERROR AuthService : ' + err);
+                this.errorLabel.set(err);
+            },
+            complete: () => {
+                console.log('completed AuthService');
+                this.errorLabel.set("");
+            }
+        })
     }
 
-    
     onClickRedirect() : void { this.router.navigate([""]); }
 
 }
