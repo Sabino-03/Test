@@ -7,14 +7,19 @@ export class PageService {
 
     public getPage() : number { return this.page(); }
 
-    public addPage() : void { this.page.update((page : number) => page++); }
+    public addPage() : number {
+        this.page.update((page : number) => ++page);
+        return this.page();
+    }
 
-    public subtractPage() : void {
+    public subtractPage() : number {
         this.page.update((page : number) => {
             if(page > 0)
-                page-- ;
+                --page ;
             return page;
         });
+
+        return this.page();
     }
 
 }
