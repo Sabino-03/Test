@@ -23,7 +23,7 @@ import { Router } from "@angular/router";
 
 export class HomeComponent {
 
-    private readonly router = inject(Router);
+    protected readonly router = inject(Router);
     private clicked : WritableSignal<boolean> = signal<boolean>(false);
     protected strokeColor : WritableSignal<"#1A2332"> = signal<"#1A2332">("#1A2332");
     protected strokeWidth : WritableSignal<"1" | "3"> = signal<"1" | "3">("1");

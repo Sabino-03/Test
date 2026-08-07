@@ -23,7 +23,7 @@ import { AuthService } from "../../services/auth.service";
 
 export class LogOutComponent {
 
-    private readonly router = inject(Router);
+    protected readonly router = inject(Router);
     private readonly authService = inject(AuthService);
     private clicked : WritableSignal<boolean> = signal<boolean>(false);
     protected strokeColor : WritableSignal<"#EF4444"> = signal<"#EF4444">("#EF4444");
