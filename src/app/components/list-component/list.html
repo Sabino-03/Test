@@ -1,0 +1,17 @@
+<div class="flex flex-col" >
+    <div class="flex flex-wrap items-center justify-center" id="charactersList" >
+        @for(character of charactersList(); track $index) {
+            <app-card [characterCard]="character"
+                      (setItem)="onClickSetItem(character)"
+                      (removeItem)="onClickRemoveItem(character)" ></app-card>
+        }
+    </div>
+
+    <div class="flex items-center justify-center" id="page" >
+        <label> End Of Page {{ page() }} </label>
+    </div>
+
+    <div class="flex items-end justify-end" id="arrow-next" >
+        <app-arrow-next (clicked)="onClickNextPage()" ></app-arrow-next>
+    </div>
+</div>
